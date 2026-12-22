@@ -1,0 +1,9 @@
+- insert:
+    - id: local-strata-guard
+      name: dsh-local-strata-guard
+      config:
+        target_provider: local
+        target_model: qwen4-35b-a3b-gsq-rco-iq2_s
+        max_tool_steps: 6
+        same_error_limit: 2
+

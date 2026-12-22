@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Local Strata guard",
+    "description": "Keeps a configured local Strata model from overthinking or looping. It adds stable stop-loss guidance, caps top-level tool steps per turn, and enters convergence mode after deterministic repeated errors. Context compaction, output caps, and transport retries remain native DSH concerns."
+  }
+}
