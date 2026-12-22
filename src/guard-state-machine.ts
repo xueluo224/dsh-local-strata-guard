@@ -290,11 +290,11 @@ export function buildConvergenceNotice(
 ): string {
   const reasonText =
     reason === 'max_tool_steps'
-      ? `本轮顶层工具步数已达到上限（${state.toolSteps}/${config.max_tool_steps}）`
+      ? `本轮顶层工具调用额度已用完（步数 ${state.toolSteps}/${config.max_tool_steps}）`
       : `同一工具的相同错误已连续出现 ${state.errorCount} 次（阈值 ${config.same_error_limit}）`;
 
   return [
-    `[本地护航收口提醒] ${reasonText}。`,
+    `[本地 Strata 护航] ${reasonText}。`,
     '请立即停止继续调用工具，基于当前已有观察直接输出：',
     '1. 已完成（含已修改文件、关键接口/配置与已验证事实）',
     '2. 卡点（未解决错误与已排除的尝试）',
@@ -430,14 +430,15 @@ export function handlePreExecute(
   const config = validateGuardConfig(rawConfig);
   const reasonDetail =
     state.convergedReason === 'same_error_limit'
-      ? `同一工具的相同错误已连续达到 ${state.errorCount}/${config.same_error_limit} 次`
+      ? `同一工具的相同错误已连续出现 ${state.errorCount}/${config.same_error_limit} 次`
       : `本轮顶层工具步数已达到 ${state.toolSteps}/${config.max_tool_steps} 步`;
 
   return {
     decision: 'deny',
     reason: [
-      `已触发收敛状态（${reasonDetail}），禁止继续调用工具。`,
-      '请立即停止工具调用，基于现有观察输出：已完成 / 卡点 / 下一步建议。',
+      `工具调用已暂停（${reasonDetail}），本轮不能继续调用顶层工具。`,
+      '请基于现有观察输出：已完成 / 卡点 / 下一步建议。',
+      '发送新消息可重新开始；如需放宽限制，可调整插件配置 max_tool_steps 或 same_error_limit。',
     ].join(' '),
   };
 }

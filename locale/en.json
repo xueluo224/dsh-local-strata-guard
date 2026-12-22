@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Local Strata guard",
-    "description": "Keeps a configured local Strata model from overthinking or looping. It adds stable stop-loss guidance, caps top-level tool steps per turn, and enters convergence mode after deterministic repeated errors. Context compaction, output caps, and transport retries remain native DSH concerns."
+    "description": "Guards one configured local Strata route: by default provider local, model qwen4-35b-a3b-gsq-rco-iq2_s. It adds stable stop-loss guidance, allows six top-level tool steps per turn, and pauses further top-level tools after two matching errors. Other routes and nested run_code calls are untouched, as are compaction, output caps, and transport retries. Runtime prompts, notices, and deny messages are in Chinese."
   }
 }

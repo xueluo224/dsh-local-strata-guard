@@ -192,7 +192,7 @@ describe('Host hook wiring', () => {
         assert.equal(notice.source.kind, 'local-strata-guard')
         assert.equal(notice.source.form, 'notice')
         assert.match(notice.source.summary, /6\/6/)
-        assert.match(notice.content[0].text, /同一工具|顶层工具步数/)
+        assert.match(notice.content[0].text, /顶层工具调用额度/)
       }
     }
 

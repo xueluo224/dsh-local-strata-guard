@@ -2,7 +2,7 @@
   "name": "dsh-local-strata-guard",
   "version": "0.1.0",
   "private": true,
-  "description": "Host-only DeepSeek Harness guard for local Strata models: stable stop-loss prompt, top-level tool-step budget, and deterministic same-error breaker.",
+  "description": "Host-only DeepSeek Harness guard for one configured local Strata model: stable stop-loss prompt, top-level tool-step budget, and deterministic same-error breaker.",
   "type": "module",
   "exports": {
     ".": {
@@ -41,4 +41,3 @@
     }
   }
 }
-

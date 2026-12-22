@@ -211,8 +211,8 @@ function telemetrySummary(
   config: Readonly<GuardConfig>,
 ): string {
   return event.reason === 'max_tool_steps'
-    ? `收口 · 工具步数 ${event.toolSteps}/${config.max_tool_steps}`
-    : `收口 · 同错 ${event.errorCount}/${config.same_error_limit}`
+    ? `工具调用已暂停 · 步数 ${event.toolSteps}/${config.max_tool_steps}`
+    : `工具调用已暂停 · 同一错误 ${event.errorCount}/${config.same_error_limit}`
 }
 
 function logTelemetry(
@@ -320,7 +320,7 @@ export function apply(
       if (observed.shouldInjectNotice && observed.noticeText) {
         const summary = observed.telemetryEvent
           ? telemetrySummary(observed.telemetryEvent, config)
-          : '收口'
+          : '工具调用已暂停'
         notice = createNoticeMessage(observed.noticeText, summary)
       }
     }
