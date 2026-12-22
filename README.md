@@ -87,8 +87,10 @@ Verified in this development pass:
 - `pnpm verify` passes: TypeScript typecheck/build plus 21 deterministic `node:test` cases for the pure state machine and the Cordis Host hook adapter.
 - The bundle installed into the running profile with `application: applied`, and the `include:local-strata-guard` row reported `active`; disabling and re-enabling the row also reported `applied`.
 - Package manifest, locale JSON, and SVG XML parse correctly.
+- A live `local / qwen4-35b-a3b-gsq-rco-iq2_s` session reached the 6-step limit at `6/6`; a `todo_write` call merged into the same step was not counted separately, and a call after convergence was denied with the configured message.
+- A live same-error run made two `read` calls against different missing paths. Both returned `isError: true` with `error.code: "FS_NOT_FOUND"`; the guard injected the notice summarized `工具调用已暂停 · 同一错误 2/2` immediately after the second failure, and the model stopped tool use and completed its report. The model did not issue a third read in that run, so the same-error deny was not separately exercised; the deny path itself was covered by the 6-step run.
 
-Not verified here: rendered Plugin Manager metadata/icon in light and dark themes, and a live target-model session exercising the prompt section, notice delivery, and tool denial in the actual transcript. No browser automation was available, and no local Strata model load was triggered. Those checks remain for a manual session with the target model.
+Not verified here: rendered Plugin Manager metadata/icon in light and dark themes, and live route-switch behavior. Those checks remain for a manual session with the target model.
 
 ## Development
 
