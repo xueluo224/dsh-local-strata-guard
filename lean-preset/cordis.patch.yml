@@ -1,0 +1,74 @@
+# A dedicated lean Agent preset for local qwen4 sessions. Its own native root
+# registry bounds the complete tool catalog, including tools registered
+# globally on the Host or directly on an Agent.
+- insert:
+    - id: preset-local-strata-lean
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: local-strata-lean
+        name: 本地 Strata 精简
+        description: 仅用于本地 qwen4 的精简工具集（文件读写/搜索、PowerShell、Web、todo）。MCP、记忆、团队/子代理、定时任务、插件管理与桌面工具不在本预设中。
+        order: 2
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a coding agent powered by the {{model}} model.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: tool-registry-native
+            name: '@deepseek-ai/dsh-tool-registry-native'
+            config:
+              allow:
+                - read
+                - read_image
+                - write
+                - edit
+                - apply_patch
+                - glob
+                - grep
+                - pwsh
+                - bash
+                - web_search
+                - web_fetch
+                - todo_write
+          - id: tool-bash
+            name: '@deepseek-ai/dsh-tool-bash'
+            disabled: !!js process.platform === 'win32'
+          - id: tool-pwsh
+            name: '@deepseek-ai/dsh-tool-pwsh'
+            disabled: !!js process.platform !== 'win32'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

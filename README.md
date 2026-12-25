@@ -92,6 +92,24 @@ Verified in this development pass:
 
 Not verified here: rendered Plugin Manager metadata/icon in light and dark themes, and live route-switch behavior. Those checks remain for a manual session with the target model.
 
+## Optional lean Agent preset for local qwen4
+
+The companion bundle in [`lean-preset/`](lean-preset/) adds an Agent preset named **本地 Strata 精简** (`local-strata-lean`) without changing DSH's standard preset. It is intended for local `qwen4` sessions where the full tool catalog is too expensive at a 128K context window.
+
+It mounts its own `@deepseek-ai/dsh-tool-registry-native` allow-list, so the model sees only:
+
+- files: `read`, `read_image`, `write`, `edit`, `apply_patch`
+- search: `glob`, `grep`
+- one shell: `pwsh` on Windows (`bash` elsewhere)
+- web: `web_search`, `web_fetch`
+- tasks: `todo_write`
+
+It keeps automatic compaction and the compact command, but omits MCP servers, memory tools, Agent Teams/subagents, workflow, scheduling, jobs, goals, plan mode, skills, plugin manager, document tools, present, and desktop automation tools. The profile-level stall guard stays independent and active.
+
+To use it, install [`lean-preset/`](lean-preset/) as a local bundle, open a new session, select **本地 Strata 精简**, and choose `local / qwen4-35b-a3b-gsq-rco-iq2_s`. Existing sessions keep their old preset.
+
+Measured in the current Desktop profile with a short no-tool test turn: the model-visible catalog was 11 tools with about **2.6K tokens** of tool definitions (down from 30.6K under standard mode); total context was about 9.3K (system prompt ~6.7K, dialogue ~0.5K).
+
 ## Development
 
 ```sh

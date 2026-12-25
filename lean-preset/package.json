@@ -1,0 +1,20 @@
+{
+  "name": "dsh-local-strata-guard-lean-preset",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lean Agent preset with a bounded native tool catalog for local qwen4 sessions.",
+  "files": [
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
